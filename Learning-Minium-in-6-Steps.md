@@ -22,16 +22,18 @@
 </dependency>
 ```
 
-**2. Declare a Minium-enabled WebDriver.** You need to wrap an out-of-the-box Selenium [WebDriver](http://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/WebDriver.html) with a Minium [WebElementsDriver<?>](http://viltgroup.github.io/minium/apidocs/com/vilt/minium/WebElementsDriver.html) subclass instance:
+**2. Declare a Minium-enabled WebDriver and open a page.** You need to wrap an out-of-the-box Selenium [WebDriver](http://selenium.googlecode.com/git/docs/api/java/org/openqa/selenium/WebDriver.html) with a Minium [WebElementsDriver<?>](http://viltgroup.github.io/minium/apidocs/com/vilt/minium/WebElementsDriver.html) subclass instance:
 
 <sub>**Java**</sub>
 ```java
 DefaultWebElementsDriver wd = new DefaultWebElementsDriver(new FirefoxDriver());
+wd.get("https://mail.google.com/mail");
 ```
 
 <sub>**Javascript**</sub>
 ```javascript
-wd = chromeDriver();
+wd = firefoxDriver();
+wd.get("https://mail.google.com/mail");
 ```
 
 **3. Declare necessary elements using Minium API.** For that, you can use almost every jQuery function for element selection, or Minium specific functions like withName, withLabel, below, etc.
@@ -42,16 +44,16 @@ static import com.vilt.minium.Minium.$;
 
 // ...
 
-DefaultWebElements usernameFld = $(wd, ":text").withLabel("Username);
-DefaultWebElements passwordFld = $(wd, ":password").withLabel("Password");
-DefaultWebElements logInBtn = $(wd, ":submit").withValue("Log In");
+DefaultWebElements usernameFld = $(wd, "input").withLabel("Username");
+DefaultWebElements passwordFld = $(wd, "input").withLabel("Password");
+DefaultWebElements logInBtn    = $(wd, ":submit").withValue("Sign in");
 ```
 
 <sub>**Javascript**</sub>
 ```javascript
-usernameFld = $(wd, ":text").withLabel("Username);
-passwordFld = $(wd, ":password").withLabel("Password");
-logInBtn = $(wd, ":submit").withValue("Log In");
+usernameFld = $(wd, "input").withLabel("Username");
+passwordFld = $(wd, "input").withLabel("Password");
+logInBtn    = $(wd, ":submit").withValue("Sign in");
 ```
 
 **4. Interact with elements.** Minium includes several `Interactions` classes that provide static methods for elements interaction:
