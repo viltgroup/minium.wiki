@@ -26,7 +26,7 @@
 
 <sub>**Java**</sub>
 ```java
-DefaultWebElementsDriver wd = new DefaultWebElementsDriver(new ChromeDriver());
+DefaultWebElementsDriver wd = new DefaultWebElementsDriver(new FirefoxDriver());
 ```
 
 <sub>**Javascript**</sub>
