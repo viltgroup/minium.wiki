@@ -26,24 +26,25 @@
 
 <sub>**Java**</sub>
 ```java
+static import com.vilt.minium.Minium.$;
+static import com.vilt.minium.Minium.Interactions.*;
+
+// ...
+
 DefaultWebElementsDriver wd = new DefaultWebElementsDriver(new FirefoxDriver());
-wd.get("https://mail.google.com/mail");
+get(wd, "https://mail.google.com/mail");
 ```
 
 <sub>**Javascript**</sub>
 ```javascript
 wd = firefoxDriver();
-wd.get("https://mail.google.com/mail");
+get(wd, "https://mail.google.com/mail");
 ```
 
 **3. Declare necessary elements using Minium API.** For that, you can use almost every jQuery function for element selection, or Minium specific functions like withName, withLabel, below, etc.
 
 <sub>**Java**</sub>
 ```java
-static import com.vilt.minium.Minium.$;
-
-// ...
-
 DefaultWebElements usernameFld = $(wd, "input").withLabel("Username");
 DefaultWebElements passwordFld = $(wd, "input").withLabel("Password");
 DefaultWebElements logInBtn    = $(wd, ":submit").withValue("Sign in");
@@ -60,10 +61,6 @@ logInBtn    = $(wd, ":submit").withValue("Sign in");
 
 <sub>**Java**</sub>
 ```java
-static import com.vilt.minium.Minium.Interactions.*;
-
-// ...
-
 fill(usernameFld, "minium@vilt-group.com");
 fill(passwordFld, "miniumrocks!");
 click(logInBtn);
