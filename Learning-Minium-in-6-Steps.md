@@ -13,7 +13,7 @@
 <dependency>
 	<groupId>com.vilt.minium</groupId>
 	<artifactId>minium-core</artifactId>
-	<version>${project.version}</version>
+	<version>${minium.version}</version>
 </dependency>
 <dependency>
 	<groupId>org.seleniumhq.selenium</groupId>
