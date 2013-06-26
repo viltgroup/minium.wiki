@@ -2,7 +2,7 @@
 GOOGLE_USER = "<your google username>";
 GOOGLE_PASS = "<your google password>";
 
-wd = chromeDriver();
+wd = firefoxDriver();
 
 get(wd, "http://drive.google.com");
 
