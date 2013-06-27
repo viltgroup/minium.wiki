@@ -80,7 +80,7 @@ cellsRow5 = newWnd.find(".waffle td").rightOf(headerRow5);
 cellB5 = cellsColB.filter(cellsRow5); // or cellB5 = cellsColB.overlaps(cellsRow5);
 ```
 
-* Now Minium only has to edit its value. This has a trick: after double-clicking the cell, an input element appears and `overlaps` our **B5** cell:
+* Now Minium only has to edit its value. This has a trick: after double-clicking the cell, an input element appears and **overlaps** our **B5** cell:
 
 ```javascript
 cellInput = newWnd.find(".cell-input").overlaps(cellB5);
