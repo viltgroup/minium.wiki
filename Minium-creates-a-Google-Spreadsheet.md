@@ -1,4 +1,4 @@
-Minium needs to create a new Google Spreasheet and edit a specific cell. Let's help him doing that.
+Minium needs to create a new Google Spreasheet and edit a specific cell. Let's help it doing that.
 
 * we need to tell Minium a valid Google username and password:
 
