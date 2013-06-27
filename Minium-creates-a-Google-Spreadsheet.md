@@ -44,7 +44,7 @@ click(spreadsheetMenuItem);
 newWnd = $(wd).window().find(".docs-title").withText("Untitled spreadsheet").root().freeze();
 ```
 
-**Translation**: `newWnd` is a window where Miniun finds an element with text "Untitled spreadsheet". The `freeze` method forces Minium to always use the matching window when using `newWnd` variable (otherwise, it would always try to find a new window with that "Untitled spreadsheet", which would only work as long as the document title did not change...
+**Translation**: `newWnd` matches the window where an element with class `docs-title` and text "Untitled spreadsheet" exists. The `freeze` method forces Minium to always use the matching window afterwards when using `newWnd` variable (otherwise, it would always try to find a new window with that "Untitled spreadsheet", which would only work as long as the document title did not change...).
 
 * So, let's tell Minium how to change the document title: 
 
