@@ -41,19 +41,19 @@ click(spreadsheetMenuItem);
 * Minium has a challenge at this point: by creating a new Spreadsheet, it opened a new window. So let's help Minium access that window: 
 
 ```javascript
-spreasheetWnd = $(wd).window().find(".docs-title").withText("Untitled spreadsheet").root().freeze();
+spreadsheetWnd = $(wd).window().find(".docs-title").withText("Untitled spreadsheet").root().freeze();
 ```
 
-**Translation**: `spreasheetWnd` matches the window where an element with class `docs-title` and text "Untitled spreadsheet" exists. The `freeze` method forces Minium to always use the matching window afterwards when using `spreasheetWnd` variable (otherwise, it would always try to find a new window with that "Untitled spreadsheet", which would only work as long as the document title did not change...).
+**Translation**: `spreadsheetWnd` matches the window where an element with class `docs-title` and text "Untitled spreadsheet" exists. The `freeze` method forces Minium to always use the matching window afterwards when using `spreadsheetWnd` variable (otherwise, it would always try to find a new window with that "Untitled spreadsheet", which would only work as long as the document title did not change...).
 
 * So, let's tell Minium how to change the document title: 
 
 ```javascript
-titleEditTrigger = spreasheetWnd.find(".docs-title-inner");
+titleEditTrigger = spreadsheetWnd.find(".docs-title-inner");
 
-promptDialog = spreasheetWnd.find(".waffle-prompt-dialog");
+promptDialog = spreadsheetWnd.find(".waffle-prompt-dialog");
 titleFld = promptDialog.find(".modal-dialog-userInput");
-okBtn = spreasheetWnd.find("button").withText("OK");
+okBtn = spreadsheetWnd.find("button").withText("OK");
 
 click(titleEditTrigger);
 fill(titleFld, "Minium creates a Spreadsheet");
@@ -63,15 +63,15 @@ click(okBtn);
 * Now, the fun part: how can Minium select a specific cell in the page (let's say, cell **B5**)? First of all, find header cell for column **B** and then find all cells that appear **below** it:
 
 ```javascript
-headerColB = spreasheetWnd.find(".column-header-row th").withText("B");
-cellsColB = spreasheetWnd.find(".waffle td").below(headerColB);
+headerColB = spreadsheetWnd.find(".column-header-row th").withText("B");
+cellsColB = spreadsheetWnd.find(".waffle td").below(headerColB);
 ```
 
 * Then, find header cell for row **5** and then find all cells that appear at the **right of** that header cell:
 
 ```javascript
-headerRow5 = spreasheetWnd.find(".waffle .row-header-wrapper").withText("5");
-cellsRow5 = spreasheetWnd.find(".waffle td").rightOf(headerRow5);
+headerRow5 = spreadsheetWnd.find(".waffle .row-header-wrapper").withText("5");
+cellsRow5 = spreadsheetWnd.find(".waffle td").rightOf(headerRow5);
 ```
 
 * Minium can now find the **B5** cell by intersecting column **B** cells and row **5** cells:
@@ -84,11 +84,11 @@ cellB5 = cellsColB.filter(cellsRow5); // or cellB5 = cellsColB.overlaps(cellsRow
 
 ```javascript
 doubleClick(cellB5);
-sendKeys(spreasheetWnd, [ "Minium can edit a Google Spreasheet!", Keys.ENTER ]);
+sendKeys(spreadsheetWnd, [ "Minium can edit a Google Spreasheet!", Keys.ENTER ]);
 ```
 
 * Minium has done it! It can now close the spreadsheet:
 
 ```javascript
-close(spreasheetWnd);
+close(spreadsheetWnd);
 ```
