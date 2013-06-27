@@ -80,17 +80,14 @@ cellsRow5 = newWnd.find(".waffle td").rightOf(headerRow5);
 cellB5 = cellsColB.filter(cellsRow5); // or cellB5 = cellsColB.overlaps(cellsRow5);
 ```
 
-* Now Minium only has to edit its value. This has a trick: after double-clicking the cell, an input element appears and **overlaps** our **B5** cell:
+* Now Minium only has to edit its value. This has a trick: after double-clicking the cell, the editable element is not the cell itself, but Minium can just send the text to the window and it will write in the active element:
 
 ```javascript
-cellInput = newWnd.find(".cell-input").overlaps(cellB5);
-
 doubleClick(cellB5);
-fill(cellInput, "Minium can edit a Google Spreasheet!");
-sendKeys(cellInput, [ Keys.ENTER ]);
+sendKeys(newWnd, [ "Minium can edit a Google Spreasheet!", Keys.ENTER ]);
 ```
 
-* Minium has done it! It can now close firefox!
+* Minium has done it! It can now close firefox:
 
 ```javascript
 close(newWnd);
