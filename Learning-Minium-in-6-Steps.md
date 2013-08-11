@@ -5,13 +5,13 @@
 ```xml
 <properties>
 	<minium.version>0.9.0-SNAPSHOT</minium.version>
-	<selenium.version>2.33.0</selenium.version>
+	<selenium.version>2.34.0</selenium.version>
 </properties>
 
 ...
 
 <dependency>
-	<groupId>com.vilt.minium</groupId>
+	<groupId>com.vilt-group.minium</groupId>
 	<artifactId>minium-core</artifactId>
 	<version>${minium.version}</version>
 </dependency>
