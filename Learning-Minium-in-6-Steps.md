@@ -4,8 +4,8 @@
 
 ```xml
 <properties>
-	<minium.version>0.9.0-SNAPSHOT</minium.version>
-	<selenium.version>2.34.0</selenium.version>
+	<minium.version>0.9.1</minium.version>
+	<selenium.version>2.35.0</selenium.version>
 </properties>
 
 ...
