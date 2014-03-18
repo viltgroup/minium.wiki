@@ -5,7 +5,7 @@
 ```xml
 <properties>
 	<minium.version>0.9.2</minium.version>
-	<selenium.version>2.37.0</selenium.version>
+	<selenium.version>2.40.0</selenium.version>
 </properties>
 
 ...
